@@ -1,0 +1,1 @@
+select * from mart_indicator order by country_id,indicator_id,year
