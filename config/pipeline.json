@@ -1,5 +1,5 @@
 {
-  "countries": ["BRA", "CAN", "DEU", "GBR", "IND", "JPN", "MEX", "USA"],
+  "countries": ["BRA", "CAN", "DEU", "GBR", "IND", "JPN", "MEX", "USA", "ZAF"],
   "indicators": ["NY.GDP.MKTP.CD", "NY.GDP.PCAP.CD", "SP.DYN.LE00.IN", "SP.POP.TOTL"],
   "years": { "min": 2018, "max": 2024 },
   "pageSize":100
