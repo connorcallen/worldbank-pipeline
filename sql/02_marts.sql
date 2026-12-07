@@ -4,6 +4,11 @@ SELECT
   i.indicator_id,
   y.year,
   s.value,
+  s.run_id,
+  s.source_url,
+  s.page,
+  s.source_lastupdated,
+  s.payload_hash,
   s.value IS NULL AS is_missing
 FROM cfg_country c
 CROSS JOIN cfg_indicator i
