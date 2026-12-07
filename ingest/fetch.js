@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { DuckDBInstance } from '@duckdb/node-api';
 import { createHash, randomUUID } from 'node:crypto';
 
@@ -108,17 +108,23 @@ try {
   await loadRaw(db, 'raw_country', countryRows, r => r.id, runId);
 
   // 5. transform
-  for (const file of ['01_staging', '01_dim_country', '02_marts']) {
+  for (const file of ['01_staging', '01_dim_country','01_dim_indicator', '02_marts']) {
     await db.run(readFileSync(`sql/${file}.sql`, 'utf8'));
   }
+  // 5b. reports
+  for (const file of readdirSync('sql/reports').filter(f => f.endsWith('.sql')).sort()) {
+    await db.run(readFileSync(`sql/reports/${file}`, 'utf8'));
+  }
 
+  
   // 6. check counts
   const counts = await db.runAndReadAll(`
     SELECT (SELECT count(*) FROM raw_indicator) AS raw_indicator,
            (SELECT count(*) FROM raw_country)   AS raw_country,
            (SELECT count(*) FROM stg_indicator) AS staging,
+           (SELECT count(*) FROM dim_indicator) AS dim_indicator,
            (SELECT count(*) FROM dim_country)   AS dim_country,
-           (SELECT count(*) FROM mart_indicator) AS mart`);
+           (SELECT count(*) FROM mart_indicator) AS mart`);  
   console.log(counts.getRowObjectsJson());
 } finally {
   db.closeSync();
