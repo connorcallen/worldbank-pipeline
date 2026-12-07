@@ -2,15 +2,16 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { DuckDBInstance } from '@duckdb/node-api';
 import { createHash, randomUUID } from 'node:crypto';
 
-
 const config = JSON.parse(readFileSync('config/pipeline.json', 'utf8'));
 const { countries, indicators, years: yearRange, pageSize } = config;
 
 const baseUrl = 'https://api.worldbank.org/v2/country';
 
 // source=2 (World Development Indicators) is required for multi-indicator requests
-const url = `${baseUrl}/${countries.join(';')}/indicator/${indicators.join(';')}`
+const indicatorUrl = `${baseUrl}/${countries.join(';')}/indicator/${indicators.join(';')}`
   + `?source=2&date=${yearRange.min}:${yearRange.max}&per_page=${pageSize}&format=json`;
+
+const countryUrl = `${baseUrl}/${countries.join(';')}?per_page=${pageSize}&format=json`;
 
 async function getJson(requestUrl, tries = 3) {
   for (let attempt = 1; attempt <= tries; attempt++) {
@@ -43,27 +44,50 @@ async function fetchAllPages(baseQueryUrl) {
   return rows;
 }
 
-// 1. get the data
-const rows = await fetchAllPages(url);
+async function createRawTable(db, table) {
+  await db.run(`CREATE TABLE IF NOT EXISTS ${table} (
+    payload JSON,
+    business_key VARCHAR,
+    payload_hash VARCHAR,
+    run_id VARCHAR,
+    source_url VARCHAR,
+    page INTEGER,
+    source_lastupdated VARCHAR,
+    loaded_at TIMESTAMPTZ DEFAULT now()
+  )`);
+}
 
-// 2. open the database / create tables
+// insert a row only if it differs from the latest saved version of the same key
+async function loadRaw(db, table, rows, keyOf, runId) {
+  for (const { record, page, pageUrl, lastupdated } of rows) {
+    const payload = JSON.stringify(record);
+    const key = keyOf(record);
+    const hash = createHash('sha256').update(payload).digest('hex');
+    await db.run(
+      `INSERT INTO ${table}
+         (payload, business_key, payload_hash, run_id, source_url, page, source_lastupdated)
+       SELECT $1::JSON, $2, $3, $4, $5, $6, $7
+       WHERE COALESCE((SELECT payload_hash FROM ${table}
+                       WHERE business_key = $2
+                       ORDER BY loaded_at DESC LIMIT 1), '') <> $3`,
+      [payload, key, hash, runId, pageUrl, page, lastupdated ?? null]
+    );
+  }
+}
+
+// 1. get the data (before touching the database)
+const indicatorRows = await fetchAllPages(indicatorUrl);
+const countryRows = await fetchAllPages(countryUrl);
+
+// 2. open the database
 mkdirSync('data', { recursive: true });
 const instance = await DuckDBInstance.create('data/pipeline.duckdb');
 const db = await instance.connect();
 
 try {
-  // 3. raw table (history, never replaced)
-  await db.run(`CREATE TABLE IF NOT EXISTS raw_indicator (
-  payload JSON,
-  business_key VARCHAR,
-  payload_hash VARCHAR,
-  run_id VARCHAR,
-  source_url VARCHAR,
-  page INTEGER,
-  source_lastupdated VARCHAR,
-  loaded_at TIMESTAMPTZ DEFAULT now()
-)`);
-
+  // 3. raw tables (history, never replaced)
+  await createRawTable(db, 'raw_indicator');
+  await createRawTable(db, 'raw_country');
 
   // 3b. config tables (rebuilt from config every run)
   await db.run(`CREATE OR REPLACE TABLE cfg_country   (country_id VARCHAR PRIMARY KEY)`);
@@ -76,34 +100,24 @@ try {
     await db.run('INSERT INTO cfg_indicator VALUES ($1)', [i]);
   for (let y = yearRange.min; y <= yearRange.max; y++)
     await db.run('INSERT INTO cfg_year VALUES ($1)', [y]);
- 
+
   // 4. load raw
   const runId = randomUUID();
-
-for (const { record, page, pageUrl, lastupdated } of rows) {
-  const payload = JSON.stringify(record);
-  const key = `${record.countryiso3code}|${record.indicator.id}|${record.date}`;
-  const hash = createHash('sha256').update(payload).digest('hex');
-  await db.run(
-    `INSERT INTO raw_indicator
-       (payload, business_key, payload_hash, run_id, source_url, page, source_lastupdated)
-     SELECT $1::JSON, $2, $3, $4, $5, $6, $7
-     WHERE COALESCE((SELECT payload_hash FROM raw_indicator
-                     WHERE business_key = $2
-                     ORDER BY loaded_at DESC LIMIT 1), '') <> $3`,
-    [payload, key, hash, runId, pageUrl, page, lastupdated ?? null]
-  );
-}
+  await loadRaw(db, 'raw_indicator', indicatorRows,
+    r => `${r.countryiso3code}|${r.indicator.id}|${r.date}`, runId);
+  await loadRaw(db, 'raw_country', countryRows, r => r.id, runId);
 
   // 5. transform
-  for (const file of ['01_staging', '02_marts']) {
+  for (const file of ['01_staging', '01_dim_country', '02_marts']) {
     await db.run(readFileSync(`sql/${file}.sql`, 'utf8'));
   }
 
   // 6. check counts
   const counts = await db.runAndReadAll(`
-    SELECT (SELECT count(*) FROM raw_indicator) AS raw,
+    SELECT (SELECT count(*) FROM raw_indicator) AS raw_indicator,
+           (SELECT count(*) FROM raw_country)   AS raw_country,
            (SELECT count(*) FROM stg_indicator) AS staging,
+           (SELECT count(*) FROM dim_country)   AS dim_country,
            (SELECT count(*) FROM mart_indicator) AS mart`);
   console.log(counts.getRowObjectsJson());
 } finally {
