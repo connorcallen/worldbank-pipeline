@@ -6,7 +6,7 @@ SELECT
   m.year,
   count(*)                  AS countries_total,
   count(m.value)            AS countries_reporting,
-  round(avg(m.value), 2)    AS avg_value,
+  round(avg(m.value::DECIMAL(38, 6)), 2) AS avg_value,   -- exact sum, so the result does not depend on row order
   round(median(m.value), 2) AS median_value,
   min(m.value)              AS min_value,
   max(m.value)              AS max_value

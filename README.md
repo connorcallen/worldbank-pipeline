@@ -84,7 +84,7 @@ rpt_* views  ->  output/*.csv
 
 - **Raw is separate from clean.** `raw_*` keep the API payload as JSON, exactly as received, and are never replaced. Everything downstream is rebuilt from them with `CREATE OR REPLACE`.
 - **Traceability.** Every mart row carries `run_id`, `source_url` (the exact page URL), `page`, `source_lastupdated` (the API's `meta.lastupdated`) and `payload_hash`, so any value can be traced back to the raw record and the HTTP response it came from. The country endpoint returns no `lastupdated`, so that column is null for countries.
-- **`run_id` meaning:** the run that first captured this version of the record. A re-run that sees an unchanged record does not create a new row, so it keeps the original `run_id`.
+- **`run_id`, `source_url` and `page` describe the load that first captured this exact version of the record.** A re-run that sees an unchanged record (same hash) does not create a new row, so it keeps all three. This keeps provenance honest, but it means a database that has been through config changes (for example, a country added later) can carry older request URLs than a fresh one. A fresh database gives every row a new `run_id`, which is the only column that differs between a clean run and the committed sample in `output/`.
 
 ## Pipeline steps
 
@@ -94,7 +94,7 @@ rpt_* views  ->  output/*.csv
 4. **Mart:** `cfg_country x cfg_indicator x cfg_year` LEFT JOIN staging, with `is_missing`.
 5. **Reports:** every file in `sql/reports/` is run in order.
 6. **DQ checks:** `sql/checks/dq_checks.sql` builds `dq_results`. The run fails (non-zero exit) before exporting if any check fails.
-7. **Export:** each `rpt_*` view, `mart_indicator` and `dq_results` are written to `output/*.csv`, sorted so identical data gives identical files.
+7. **Export:** each `rpt_*` view, `mart_indicator` and `dq_results` are written to `output/*.csv`, sorted so identical data gives identical files. Aggregates that add many floating-point values (the income-group average) are computed with exact decimals, because a double-precision sum can change its last digit depending on the order DuckDB adds the rows.
 
 ## Analytics outputs
 
@@ -118,7 +118,7 @@ rpt_* views  ->  output/*.csv
 - **Missing means null.** A null value from the API and a row the API does not return are both missing. Neither is converted to 0 or filled with the last known value. The mart is built from the config grid, so an absent row still appears as a row with `is_missing = true`.
 - **Real data has no gaps** for these 4 indicators across 2018-2024. I checked the API output against the World Bank's own Excel download for the same query. To prove gap handling works on real data, I temporarily added `SI.POV.DDAY`, which has many gaps, and the reports behaved correctly. The fixture tests cover the same cases.
 - **Income group is the current World Bank classification**, applied to all years. The API does not give historical classifications, so a country that changed group is shown in its current group for every year.
-- **Group averages are unweighted** (each country counts once). To keep that honest, the report also gives the median, min and max, and `countries_total` versus `countries_reporting`.
+- **Group averages are unweighted** (each country counts once), computed with exact decimal arithmetic so the CSV is identical on every run. To keep that honest, the report also gives the median, min and max, and `countries_total` versus `countries_reporting`.
 - **"Latest available year"** is per country and indicator, within the configured window, ignoring nulls. Rank 1 is the highest value, and only countries at the indicator's latest year are ranked so that values from different years are never compared.
 - **YoY uses the true prior calendar year.** If last year is missing, the status says so, and there is no fallback to an older year. A prior value of exactly 0 gives `zero_prior` and a null percentage, not a divide-by-zero.
 - **Source:** WDI (`source=2`), required by the API for multi-indicator requests. Values are stored exactly as returned.
