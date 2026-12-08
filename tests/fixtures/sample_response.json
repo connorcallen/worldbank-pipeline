@@ -1,0 +1,479 @@
+{
+ "config": {
+  "countries": [
+   "AAA",
+   "BBB"
+  ],
+  "indicators": [
+   "NY.GDP.MKTP.CD",
+   "SP.POP.TOTL",
+   "NY.GDP.PCAP.CD",
+   "SI.POV.DDAY"
+  ],
+  "years": {
+   "min": 2019,
+   "max": 2021
+  },
+  "pageSize": 100
+ },
+ "indicatorRows": [
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.MKTP.CD",
+     "value": "GDP (current US$)"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2019",
+    "value": 1000,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.MKTP.CD",
+     "value": "GDP (current US$)"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2020",
+    "value": 1100,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.MKTP.CD",
+     "value": "GDP (current US$)"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2021",
+    "value": 1210,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SP.POP.TOTL",
+     "value": "Population, total"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2019",
+    "value": 10,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SP.POP.TOTL",
+     "value": "Population, total"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2020",
+    "value": 10,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SP.POP.TOTL",
+     "value": "Population, total"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2021",
+    "value": 10,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.PCAP.CD",
+     "value": "GDP per capita (current US$)"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2019",
+    "value": 100,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.PCAP.CD",
+     "value": "GDP per capita (current US$)"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2020",
+    "value": 110,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.PCAP.CD",
+     "value": "GDP per capita (current US$)"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2021",
+    "value": 121,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SI.POV.DDAY",
+     "value": "Poverty headcount ratio"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2019",
+    "value": 3,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SI.POV.DDAY",
+     "value": "Poverty headcount ratio"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2020",
+    "value": 0,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SI.POV.DDAY",
+     "value": "Poverty headcount ratio"
+    },
+    "country": {
+     "id": "AA",
+     "value": "AAA"
+    },
+    "countryiso3code": "AAA",
+    "date": "2021",
+    "value": 5,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.MKTP.CD",
+     "value": "GDP (current US$)"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2019",
+    "value": 2000,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.MKTP.CD",
+     "value": "GDP (current US$)"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2020",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.MKTP.CD",
+     "value": "GDP (current US$)"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2021",
+    "value": 2200,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SP.POP.TOTL",
+     "value": "Population, total"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2019",
+    "value": 20,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "SP.POP.TOTL",
+     "value": "Population, total"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2020",
+    "value": 20,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.PCAP.CD",
+     "value": "GDP per capita (current US$)"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2019",
+    "value": 100,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.PCAP.CD",
+     "value": "GDP per capita (current US$)"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2020",
+    "value": null,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  },
+  {
+   "record": {
+    "indicator": {
+     "id": "NY.GDP.PCAP.CD",
+     "value": "GDP per capita (current US$)"
+    },
+    "country": {
+     "id": "BB",
+     "value": "BBB"
+    },
+    "countryiso3code": "BBB",
+    "date": "2021",
+    "value": 110,
+    "unit": "",
+    "obs_status": "",
+    "decimal": 0
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/indicator?page=1",
+   "lastupdated": "2026-01-01"
+  }
+ ],
+ "countryRows": [
+  {
+   "record": {
+    "id": "AAA",
+    "iso2Code": "AA",
+    "name": "Alpha",
+    "region": {
+     "id": "R1",
+     "value": "Region One"
+    },
+    "incomeLevel": {
+     "id": "HIC",
+     "value": "High income"
+    }
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/country?page=1",
+   "lastupdated": null
+  },
+  {
+   "record": {
+    "id": "BBB",
+    "iso2Code": "BB",
+    "name": "Beta",
+    "region": {
+     "id": "R1",
+     "value": "Region One"
+    },
+    "incomeLevel": {
+     "id": "LMC",
+     "value": "Lower middle income"
+    }
+   },
+   "page": 1,
+   "pageUrl": "https://example.test/country?page=1",
+   "lastupdated": null
+  }
+ ]
+}
