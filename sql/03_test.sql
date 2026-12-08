@@ -1,1 +1,0 @@
-select * from raw_indicator limit 5;

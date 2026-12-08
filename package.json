@@ -1,7 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "pipeline": "node ingest/fetch.js"
+    "pipeline": "node ingest/fetch.js",
+    "dashboard":"python3 viz/build_report.py"
   },
   "dependencies": {
     "@duckdb/node-api": "^2.0.1-r.1"
