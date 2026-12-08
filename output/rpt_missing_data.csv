@@ -1,0 +1,37 @@
+country_id,indicator_id,indicator_name,expected_years,available_years,missing_years,missing_year_list,completeness_status
+BRA,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+BRA,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+BRA,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+BRA,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+CAN,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+CAN,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+CAN,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+CAN,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+DEU,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+DEU,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+DEU,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+DEU,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+GBR,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+GBR,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+GBR,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+GBR,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+IND,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+IND,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+IND,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+IND,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+JPN,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+JPN,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+JPN,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+JPN,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+MEX,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+MEX,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+MEX,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+MEX,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+USA,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+USA,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+USA,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+USA,SP.POP.TOTL,"Population, total",7,7,0,"",complete
+ZAF,NY.GDP.MKTP.CD,GDP (current US$),7,7,0,"",complete
+ZAF,NY.GDP.PCAP.CD,GDP per capita (current US$),7,7,0,"",complete
+ZAF,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",7,7,0,"",complete
+ZAF,SP.POP.TOTL,"Population, total",7,7,0,"",complete

@@ -116,7 +116,25 @@ try {
     await db.run(readFileSync(`sql/reports/${file}`, 'utf8'));
   }
 
-  
+  // 5c. data-quality checks: print results, fail the run before exporting if any check fails
+  await db.run(readFileSync('sql/checks/dq_checks.sql', 'utf8'));
+  const dq = (await db.runAndReadAll(
+    'SELECT check_name, failed_rows, passed FROM dq_results ORDER BY 1')).getRowObjectsJson();
+  console.table(dq);
+  const failedChecks = dq.filter(r => !r.passed).map(r => r.check_name);
+  if (failedChecks.length) throw new Error(`Data-quality checks failed: ${failedChecks.join(', ')}`);
+
+  // 5d. export reports + clean mart to CSV (sorted so re-runs give identical files)
+  mkdirSync('output', { recursive: true });
+  const views = await db.runAndReadAll(
+    `SELECT table_name FROM information_schema.tables
+     WHERE table_name LIKE 'rpt\\_%' ESCAPE '\\' ORDER BY 1`);
+  for (const name of [...views.getColumnsJson()[0], 'mart_indicator', 'dq_results']) {
+    await db.run(`COPY (SELECT * FROM ${name} ORDER BY ALL)
+                  TO 'output/${name}.csv' (HEADER, DELIMITER ',')`);
+    console.log(`exported output/${name}.csv`);
+  }
+
   // 6. check counts
   const counts = await db.runAndReadAll(`
     SELECT (SELECT count(*) FROM raw_indicator) AS raw_indicator,

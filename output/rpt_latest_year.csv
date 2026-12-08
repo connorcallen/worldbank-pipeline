@@ -1,0 +1,37 @@
+country_id,country_name,indicator_id,indicator_name,indicator_latest_year,country_latest_year,years_behind,value,rank_in_latest_year,comparison_status
+BRA,Brazil,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,2185821610689.31,7,latest_year
+BRA,Brazil,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,10310.5486973693,7,latest_year
+BRA,Brazil,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,76.023,6,latest_year
+BRA,Brazil,SP.POP.TOTL,"Population, total",2024,2024,0,211998573.0,3,latest_year
+CAN,Canada,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,2270076189683.46,6,latest_year
+CAN,Canada,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,55015.7066917734,3,latest_year
+CAN,Canada,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,82.1080487804878,2,latest_year
+CAN,Canada,SP.POP.TOTL,"Population, total",2024,2024,0,41262329.0,9,latest_year
+DEU,Germany,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,4685592577804.69,2,latest_year
+DEU,Germany,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,56103.7323182554,2,latest_year
+DEU,Germany,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,80.7926829268293,4,latest_year
+DEU,Germany,SP.POP.TOTL,"Population, total",2024,2024,0,83516593.0,6,latest_year
+GBR,United Kingdom,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,3695539513534.15,5,latest_year
+GBR,United Kingdom,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,53341.3131094262,4,latest_year
+GBR,United Kingdom,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,81.3868536585366,3,latest_year
+GBR,United Kingdom,SP.POP.TOTL,"Population, total",2024,2024,0,69281000.0,7,latest_year
+IND,India,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,3760813470500.86,4,latest_year
+IND,India,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,2591.9916607122,9,latest_year
+IND,India,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,72.235,8,latest_year
+IND,India,SP.POP.TOTL,"Population, total",2024,2024,0,1450935791.0,1,latest_year
+JPN,Japan,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,4190008188358.57,3,latest_year
+JPN,Japan,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,33797.1014287876,5,latest_year
+JPN,Japan,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,84.0363414634146,1,latest_year
+JPN,Japan,SP.POP.TOTL,"Population, total",2024,2024,0,123975371.0,5,latest_year
+MEX,Mexico,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,1830489311088.89,8,latest_year
+MEX,Mexico,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,13988.0423745241,6,latest_year
+MEX,Mexico,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,75.264,7,latest_year
+MEX,Mexico,SP.POP.TOTL,"Population, total",2024,2024,0,130861007.0,4,latest_year
+USA,United States,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,29298013000000.0,1,latest_year
+USA,United States,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,86169.6641581917,1,latest_year
+USA,United States,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,78.890243902439,5,latest_year
+USA,United States,SP.POP.TOTL,"Population, total",2024,2024,0,340003797.0,2,latest_year
+ZAF,South Africa,NY.GDP.MKTP.CD,GDP (current US$),2024,2024,0,401144998373.585,9,latest_year
+ZAF,South Africa,NY.GDP.PCAP.CD,GDP per capita (current US$),2024,2024,0,6267.186814093,8,latest_year
+ZAF,South Africa,SP.DYN.LE00.IN,"Life expectancy at birth, total (years)",2024,2024,0,66.312,9,latest_year
+ZAF,South Africa,SP.POP.TOTL,"Population, total",2024,2024,0,64007187.0,8,latest_year

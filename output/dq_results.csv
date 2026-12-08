@@ -1,0 +1,12 @@
+check_name,description,failed_rows,passed
+country_missing_income_group,mart countries with no dim_country row or no income group,0,true
+dim_duplicate_keys,dim_country or dim_indicator has a repeated key,0,true
+gdp_per_capita_inconsistent,GDP / population differs from GDP per capita by more than 0.5%,0,true
+indicator_missing_dimension,mart indicators with no dim_indicator row,0,true
+life_expectancy_out_of_range,life expectancy outside 30-100 years,0,true
+mart_duplicate_keys,mart has more than one row per country+indicator+year,0,true
+mart_grid_row_count,mart rows differ from countries x indicators x years in config (0 = exact match),0,true
+mart_null_keys,"mart rows with a null country, indicator or year",0,true
+non_missing_without_traceability,"real values with no run_id, source_url or payload_hash",0,true
+stg_duplicate_keys,staging has more than one row per country+indicator+year,0,true
+value_not_positive,"population, GDP or GDP per capita that is zero or negative",0,true
